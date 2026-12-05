@@ -1,0 +1,36 @@
+# Unique client name used for WSBroker authentication and messaging identity
+name = "test-java"
+
+# Target WSBroker endpoint URL
+wsbroker = "https://localhost:8765"
+
+# Initial channels to subscribe to upon startup
+channels = ["all", "intern"]
+
+# Client TLS / mTLS configuration with dynamic certificate loading via certloader (minivault, file, env, dev)
+[clienttls]
+type = "minivault"
+
+[clienttls.minivault]
+baseurl = "https://localhost:8759/api/v1"
+parenttoken = "pa.22f09dfd1cbfbe9f.c17b29cb2b730533"
+tokentype = "client_cert"
+tokenpolicies = ["wsbroker.client"]
+certtype = "client_cert"
+uris = [
+    "wsbroker:client:test-java",
+    "wsbroker:channel:all",
+    "wsbroker:channel:intern"
+]
+ca = ["../certs/minivault.ca.pem", "certs/minivault.ca.pem"]
+usesystempool = false
+
+# Native GUI configuration matching modern FlatLaf RFID inventory styling
+[gui]
+theme = "system"              # "system", "dark", or "light"
+
+[gui.window]
+posx = 100
+posy = 100
+width = 1150
+height = 720
